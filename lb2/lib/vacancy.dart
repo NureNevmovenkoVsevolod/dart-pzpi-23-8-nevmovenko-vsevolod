@@ -20,18 +20,31 @@ final _datePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 final _contactPattern = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$');
 
 /// Вакансія компанії.
-class Vacancy extends Identifiable with Contactable {
+class const Vacancy({
+  /// Назва компанії.
+  required final String company,
+
+  /// Назва посади.
+  required final String position,
+
+  /// Стек технологій.
+  required final List<String> stack,
+
+  /// Рівень вакансії.
+  required final Level level,
+
+  /// Нижня межа зарплатної вилки в USD.
+  required final int salaryMin,
+
+  /// Верхня межа зарплатної вилки в USD.
+  required final int salaryMax,
+
+  /// Дата публікації в UTC.
+  required final DateTime publishedAt,
+  @override required final String contact,
+}) extends Identifiable with Contactable {
   /// Створює вакансію з готових значень.
-  const Vacancy({
-    required this.company,
-    required this.position,
-    required this.stack,
-    required this.level,
-    required this.salaryMin,
-    required this.salaryMax,
-    required this.publishedAt,
-    required this.contact,
-  });
+  this;
 
   /// Розбирає рядок [line] реєстру.
   ///
@@ -70,30 +83,6 @@ class Vacancy extends Identifiable with Contactable {
 
   static final Map<String, Vacancy> _cache = {};
 
-  /// Назва компанії.
-  final String company;
-
-  /// Назва посади.
-  final String position;
-
-  /// Стек технологій.
-  final List<String> stack;
-
-  /// Рівень вакансії.
-  final Level level;
-
-  /// Нижня межа зарплатної вилки в USD.
-  final int salaryMin;
-
-  /// Верхня межа зарплатної вилки в USD.
-  final int salaryMax;
-
-  /// Дата публікації в UTC.
-  final DateTime publishedAt;
-
-  @override
-  final String contact;
-
   @override
   String get id => '$company/$position/${publishedAt.isoDate}';
 
@@ -118,6 +107,24 @@ class Vacancy extends Identifiable with Contactable {
     if (publishedAt.isAfter(today)) 'дата публікації в майбутньому',
   ];
 
+  Object get _values => (
+    company,
+    position,
+    stack.join(_stackSeparator),
+    level,
+    salaryMin,
+    salaryMax,
+    publishedAt,
+    contact,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is Vacancy && other._values == _values;
+
+  @override
+  int get hashCode => _values.hashCode;
+
   @override
   String toString() =>
       '$title, ${level.label}, $salaryMin–$salaryMax USD, '
@@ -125,15 +132,13 @@ class Vacancy extends Identifiable with Contactable {
 }
 
 /// Компанія, яка публікує вакансії.
-class Company extends Identifiable with Contactable {
-  /// Створює компанію з назвою [name] і адресою [contact].
-  const Company(this.name, this.contact);
-
+class const Company(
   /// Назва компанії.
-  final String name;
-
-  @override
-  final String contact;
+  final String name,
+  @override final String contact,
+) extends Identifiable with Contactable {
+  /// Створює компанію з назвою [name] і адресою [contact].
+  this;
 
   @override
   String get id => name;

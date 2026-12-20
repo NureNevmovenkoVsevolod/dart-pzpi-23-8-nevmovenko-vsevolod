@@ -50,6 +50,15 @@ void main() {
     expect(Vacancy.fromCsv(validLine), isNot(same(Vacancy.fromCsv(validLine))));
   });
 
+  test('порівнює вакансії за значенням', () {
+    final first = Vacancy.fromCsv(validLine);
+    final second = Vacancy.fromCsv(validLine);
+    final other = Vacancy.fromCsv(validLine.replaceFirst('Selenium', 'Go'));
+    expect(first, second);
+    expect({first, second}, hasLength(1));
+    expect(first, isNot(other));
+  });
+
   test('приховує контакт вакансії й компанії', () {
     expect(Vacancy.fromCsv(validLine).maskedContact, 'q*@orion.example');
     expect(
