@@ -4,6 +4,7 @@ library;
 import 'package:vacancy_registry/date_extension.dart';
 import 'package:vacancy_registry/identifiable.dart';
 import 'package:vacancy_registry/level.dart';
+import 'package:vacancy_registry/publication_status.dart';
 
 /// Найменша правдоподібна місячна зарплата в USD.
 const minPlausibleSalary = 300;
@@ -94,6 +95,10 @@ class const Vacancy({
 
   /// Вік запису в повних днях станом на [today].
   int ageInDays(DateTime today) => publishedAt.daysUntil(today);
+
+  /// Стан публікації на [today].
+  PublicationStatus statusOn(DateTime today) =>
+      PublicationStatus.fromAge(ageInDays(today));
 
   /// Порушення допустимих значень станом на [today].
   List<String> validate({required DateTime today}) => [

@@ -1,5 +1,6 @@
 import 'package:vacancy_registry/date_extension.dart';
 import 'package:vacancy_registry/level.dart';
+import 'package:vacancy_registry/publication_status.dart';
 import 'package:vacancy_registry/vacancy_analysis.dart';
 import 'package:vacancy_registry/vacancy_data.dart';
 import 'package:vacancy_registry/vacancy_report.dart';
@@ -48,6 +49,18 @@ void main() {
       .where((vacancy) => vacancy.level.isAtLeast(Level.senior))
       .map((vacancy) => vacancy.title)
       .forEach(print);
+
+  print('\nСтан публікацій, спершу нові:');
+  for (final vacancy in sortVacancies(
+    vacancies,
+    compareByDate,
+    ascending: false,
+  )) {
+    final status = vacancy.statusOn(today);
+    print(
+      '${vacancy.title}: ${status.describe()} — ${recommendAction(status)}',
+    );
+  }
 
   print('\nКонтакти компаній:');
   companiesOf(vacancies).all.map((c) => c.contactCard).forEach(print);
