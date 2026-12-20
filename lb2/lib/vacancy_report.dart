@@ -1,32 +1,14 @@
 /// Текстове подання реєстру вакансій.
 library;
 
+import 'package:vacancy_registry/vacancy.dart';
 import 'package:vacancy_registry/vacancy_analysis.dart';
-import 'package:vacancy_registry/vacancy_parsing.dart';
 
 const _defaultTopCount = 5;
-const _dateLength = 10;
-
-/// Усі символи імені поштової скриньки, крім першого.
-final _hiddenPart = RegExp(r'(?<=^.).+(?=@)');
-
-/// Контакт [contact] з прихованим іменем скриньки, крім першого символу.
-String maskContact(String contact) => contact.replaceAllMapped(
-  _hiddenPart,
-  (match) => '*' * (match.end - match.start),
-);
-
-/// Дата [date] у форматі РРРР-ММ-ДД.
-String formatDate(DateTime date) =>
-    date.toIso8601String().substring(0, _dateLength);
-
-/// Короткий опис вакансії: посада й компанія.
-String formatTitle(Vacancy vacancy) =>
-    '${vacancy.position} (${vacancy.company})';
 
 /// Текстовий звіт про перші [topCount] вакансій за зарплатою.
 String buildReport(
-  List<Vacancy> vacancies, {
+  Iterable<Vacancy> vacancies, {
   required DateTime today,
   int topCount = _defaultTopCount,
   bool ascending = false,
@@ -37,12 +19,9 @@ String buildReport(
       .take(topCount)
       .map(
         (vacancy) => [
-          formatTitle(vacancy),
-          vacancy.level,
-          '${vacancy.salaryMin}–${vacancy.salaryMax} USD',
-          '${formatDate(vacancy.publishedAt)}, '
-              '${ageInDays(vacancy, today: today)} дн.',
-          maskContact(vacancy.contact),
+          vacancy,
+          '${vacancy.ageInDays(today)} дн.',
+          vacancy.maskedContact,
         ].join(separator),
       )
       .forEach(buffer.writeln);
