@@ -16,6 +16,9 @@ class Repository<T extends Identifiable> {
   /// Сутність з ідентифікатором [id] або `null`.
   T? findById(String id) => _items[id];
 
+  /// Вилучає сутність [id] і повертає її або `null`.
+  T? remove(String id) => _items.remove(id);
+
   /// Сутності, які задовольняють умову [test].
   Iterable<T> where(bool Function(T item) test) => all.where(test);
 }
