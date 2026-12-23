@@ -1,0 +1,10 @@
+include: package:lints/recommended.yaml
+
+linter:
+  rules:
+    - avoid_positional_boolean_parameters
+    - prefer_final_locals
+    - public_member_api_docs
+    - unnecessary_lambdas
+    - discarded_futures
+    - unawaited_futures

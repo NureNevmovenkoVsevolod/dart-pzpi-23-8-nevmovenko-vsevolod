@@ -1,0 +1,17 @@
+name: vacancy_registry
+description: Реєстр вакансій — наскрізний проєкт з дисципліни «Програмування мовою Dart».
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
+dependencies:
+  args: ^2.7.0
+  http: ^1.7.0
+  path: ^1.9.1
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
