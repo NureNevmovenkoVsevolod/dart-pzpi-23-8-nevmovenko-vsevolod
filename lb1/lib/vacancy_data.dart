@@ -2,9 +2,6 @@
 library;
 
 /// Рядки реєстру: компанія; посада; стек; рівень; вилка в USD; дата; контакт.
-///
-/// Рядки 4, 9, 13 і 17 навмисно пошкоджено, а в рядку 11 порушено
-/// межі зарплатної вилки.
 const rawVacancies = <String>[
   'Orion Soft;Flutter Developer;Dart,Flutter,Firebase;Middle;2200-3200;2026-12-18;olena.koval@orion.example',
   'Kyiv Data Lab;Data Engineer;Python,Airflow,SQL;Senior;4000-5500;2026-12-02;hr@datalab.example',

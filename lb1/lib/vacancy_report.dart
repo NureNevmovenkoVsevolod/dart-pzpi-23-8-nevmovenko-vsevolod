@@ -10,9 +10,7 @@ const _dateLength = 10;
 /// Усі символи імені поштової скриньки, крім першого.
 final _hiddenPart = RegExp(r'(?<=^.).+(?=@)');
 
-/// Контакт [contact], у якому ім'я скриньки приховано зірочками.
-///
-/// Перший символ імені й домен лишаються видимими.
+/// Контакт [contact] з прихованим іменем скриньки, крім першого символу.
 String maskContact(String contact) => contact.replaceAllMapped(
   _hiddenPart,
   (match) => '*' * (match.end - match.start),
@@ -27,9 +25,6 @@ String formatTitle(Vacancy vacancy) =>
     '${vacancy.position} (${vacancy.company})';
 
 /// Текстовий звіт про перші [topCount] вакансій за зарплатою.
-///
-/// Якщо [ascending] дорівнює `false`, спершу йдуть найдорожчі. Поля рядка
-/// розділяє [separator], вік запису обчислюється станом на [today].
 String buildReport(
   List<Vacancy> vacancies, {
   required DateTime today,

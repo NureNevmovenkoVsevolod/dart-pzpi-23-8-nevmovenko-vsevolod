@@ -33,10 +33,7 @@ final _salaryPattern = RegExp(r'^(?<min>\d+)-(?<max>\d+)$');
 final _datePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 final _contactPattern = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$');
 
-/// Розбирає рядок [line] у вакансію.
-///
-/// Якщо рядок пошкоджено, поле `vacancy` дорівнює `null`, а `error` називає
-/// причину.
+/// Розбирає рядок [line] у вакансію або повертає опис помилки.
 ParseResult parseLine(String line) {
   final fields = line.split(_fieldSeparator).map((f) => f.trim()).toList();
   if (fields.length != _fieldCount) {
@@ -72,10 +69,6 @@ ParseResult parseLine(String line) {
 }
 
 /// Дата з тексту [text] у форматі РРРР-ММ-ДД або `null`, якщо її не існує.
-///
-/// `DateTime.tryParse` мовчки переносить зайві дні й місяці, тому 31 листопада
-/// стало б 1 грудня. Зворотне порівняння з текстом відкидає такі дати.
-/// Результат у UTC, щоб доба завжди мала 24 години.
 DateTime? parseDate(String text) {
   if (!_datePattern.hasMatch(text)) return null;
   final date = DateTime.tryParse('${text}T00:00:00Z');
@@ -83,8 +76,6 @@ DateTime? parseDate(String text) {
 }
 
 /// Порушення допустимих значень у [vacancy] станом на [today].
-///
-/// Порожній перелік означає, що запис коректний.
 List<String> validateVacancy(Vacancy vacancy, {required DateTime today}) => [
   if (vacancy.company.isEmpty) 'не вказано компанію',
   if (vacancy.position.isEmpty) 'не вказано посаду',

@@ -29,14 +29,12 @@ VacancyTest requiresTechnology(String technology) =>
     (vacancy) => vacancy.stack.contains(technology);
 
 /// Розбирає й перевіряє рядки [lines] станом на [today].
-///
-/// Кожен відхилений рядок потрапляє до `errors` разом зі своїм номером.
 RegistryContent loadRegistry(
   Iterable<String> lines, {
   required DateTime today,
 }) {
   final nextNumber = makeCounter();
-  // toList() потрібен: лінивий map рахував би номери при кожному обході.
+  // toList() фіксує номери рядків.
   final rows = lines.map((line) {
     final (:vacancy, :error) = parseLine(line);
     final problems = vacancy == null
@@ -107,8 +105,6 @@ int compareByDate(Vacancy a, Vacancy b) =>
     a.publishedAt.compareTo(b.publishedAt);
 
 /// Новий список вакансій, упорядкований функцією [compare].
-///
-/// Якщо [ascending] дорівнює `false`, порядок спадний.
 List<Vacancy> sortVacancies(
   Iterable<Vacancy> vacancies,
   Comparator<Vacancy> compare, {

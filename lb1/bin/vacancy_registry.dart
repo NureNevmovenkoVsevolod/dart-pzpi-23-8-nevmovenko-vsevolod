@@ -8,7 +8,7 @@ const _shortListLength = 3;
 
 void main() {
   final now = DateTime.now();
-  // Лише дата й UTC: вік у днях не залежить від години та переведення часу.
+  // Поточна дата без часу, у UTC.
   final today = DateTime.utc(now.year, now.month, now.day);
   final (:vacancies, :errors) = loadRegistry(rawVacancies, today: today);
 
